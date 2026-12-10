@@ -45,7 +45,7 @@ function integer(value: unknown): value is number {
 	return Number.isSafeInteger(value);
 }
 const OWNER = ".grainulator-migration-owner.json";
-const sha = (b: crypto.BinaryLike) =>
+const sha = (b: string | NodeJS.ArrayBufferView) =>
 	crypto.createHash("sha256").update(b).digest("hex");
 const encode = (v: unknown) => Buffer.from(JSON.stringify(v, null, 2) + "\n");
 const object = (v: unknown): v is UnknownRecord =>

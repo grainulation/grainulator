@@ -36,7 +36,7 @@ after(() => {
 	fs.rmSync(suiteTemporary, { recursive: true, force: true });
 });
 
-const hash = (value: crypto.BinaryLike) =>
+const hash = (value: string | NodeJS.ArrayBufferView) =>
 	crypto.createHash("sha256").update(value).digest("hex");
 function fixtureBytes(file: string, encoding: BufferEncoding): string;
 function fixtureBytes(file: string): Buffer;
