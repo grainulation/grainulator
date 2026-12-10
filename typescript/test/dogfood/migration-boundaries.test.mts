@@ -18,7 +18,7 @@ import { Confluence } from "../../packages/memory/lib/confluence.js";
 import remoteGate from "../../packages/shared/lib/remote-migration.cjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const digest = (bytes: crypto.BinaryLike) =>
+const digest = (bytes: string | NodeJS.ArrayBufferView) =>
 	crypto.createHash("sha256").update(bytes).digest("hex");
 function fixture(t: import("node:test").TestContext) {
 	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "grainulator-boundaries-"));

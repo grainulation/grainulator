@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import type cryptoType from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -282,7 +281,7 @@ test("explicit local inventory resolution requires CAS and complete documented s
 		sync_sources: [source],
 	});
 	fs.writeFileSync(markerFile, original);
-	const sha = (value: cryptoType.BinaryLike) =>
+	const sha = (value: string | NodeJS.ArrayBufferView) =>
 		crypto.createHash("sha256").update(value).digest("hex");
 	const args = {
 		markerFile,
@@ -353,7 +352,7 @@ test("documented not-configured review unblocks an empty inventory without assum
 	});
 	fs.writeFileSync(markerFile, original);
 	assert.throws(() => gate.assertRemoteMigrationReady(project), /migration/);
-	const sha = (value: cryptoType.BinaryLike) =>
+	const sha = (value: string | NodeJS.ArrayBufferView) =>
 		crypto.createHash("sha256").update(value).digest("hex");
 	const result = resolveRemoteInventory({
 		markerFile,
@@ -378,7 +377,7 @@ test("documented not-configured review unblocks an empty inventory without assum
 test("mixed ambiguous sources retain every known page/role and cannot be waived at file level", async (t) => {
 	const { resolveRemoteInventory } = await import("./remote.mjs");
 	const crypto = await import("node:crypto");
-	const sha = (value: cryptoType.BinaryLike) =>
+	const sha = (value: string | NodeJS.ArrayBufferView) =>
 		crypto.createHash("sha256").update(value).digest("hex");
 	const f = fixture(t),
 		folder = path.dirname(f.receiptFile),
@@ -546,7 +545,7 @@ function localReviewFixture(t: TestContext) {
 async function reviewArguments(t: TestContext) {
 	const current = localReviewFixture(t),
 		crypto = await import("node:crypto"),
-		sha = (value: cryptoType.BinaryLike) =>
+		sha = (value: string | NodeJS.ArrayBufferView) =>
 			crypto.createHash("sha256").update(value).digest("hex");
 	return {
 		...current,
