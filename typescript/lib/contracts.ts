@@ -9,11 +9,7 @@ export const CLAIM_TYPES = Object.freeze([
 ] as const);
 export type ClaimType = (typeof CLAIM_TYPES)[number];
 export type EvidenceTier =
-	| "stated"
-	| "web"
-	| "documented"
-	| "tested"
-	| "production";
+	"stated" | "web" | "documented" | "tested" | "production";
 export type ClaimStatus =
 	| "active"
 	| "conflicted"
@@ -121,13 +117,7 @@ export interface CompilationResult {
 }
 
 export type JsonType =
-	| "string"
-	| "number"
-	| "integer"
-	| "boolean"
-	| "object"
-	| "array"
-	| "null";
+	"string" | "number" | "integer" | "boolean" | "object" | "array" | "null";
 export interface OutputSchema {
 	type?: JsonType | JsonType[];
 	description?: string;
