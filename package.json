@@ -171,6 +171,6 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
 		"typescript": "7.0.2",
-		"@types/node": "26.6.11"
+		"@types/node": "26.6.12"
 	}
 }
