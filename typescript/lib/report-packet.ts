@@ -1007,10 +1007,7 @@ function termsMatch(a: string, b: string) {
 
 type ReportRelation = ReportPacket["relations"][number];
 type SemanticVerdict =
-	| "supported"
-	| "partial"
-	| "contradicted"
-	| "unresolvable";
+	"supported" | "partial" | "contradicted" | "unresolvable";
 interface SemanticDecision {
 	verdict: SemanticVerdict;
 	reason: string;

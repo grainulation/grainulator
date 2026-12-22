@@ -98,11 +98,7 @@ function checkDirs(root: string, create: boolean) {
  * codes, never exceptions.
  */
 type FileFailure =
-	| "missing"
-	| "symlink"
-	| "not_regular"
-	| "too_large"
-	| "unreadable";
+	"missing" | "symlink" | "not_regular" | "too_large" | "unreadable";
 type PassageFailure =
 	| FileFailure
 	| "unsafe_directory"

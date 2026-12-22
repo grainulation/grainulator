@@ -13,9 +13,7 @@ const plugin = fileURLToPath(
 
 type Capabilities = { roots?: { listChanged?: boolean } };
 type SharedRoots =
-	| readonly { uri: string; name?: string }[]
-	| "error"
-	| "silent";
+	readonly { uri: string; name?: string }[] | "error" | "silent";
 interface SessionOptions {
 	env: NodeJS.ProcessEnv;
 	capabilities: Capabilities;
